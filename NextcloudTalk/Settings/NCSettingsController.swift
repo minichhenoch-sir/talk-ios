@@ -425,6 +425,7 @@ public class NCSettingsController: NSObject {
 
         let extSignalingController = self.externalSignalingController(forAccountId: removingAccount.accountId)
         extSignalingController?.disconnect()
+        ChatAudioPlayer.shared.removeAccount(withAccountId: removingAccount.accountId)
         NCAPIController.sharedInstance().removeProfileImage(forAccount: removingAccount)
         NCAPIController.sharedInstance().removeAPISessionManager(forAccount: removingAccount)
         ChatBackgroundUploader.shared.removeJobs(forAccountId: removingAccount.accountId)

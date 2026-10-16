@@ -242,8 +242,14 @@ class GroupedFilePreviewView: UIView {
 
             let rowView = GroupedFileRowView()
 
+            let index = self.index(of: file, in: files)
+
             rowView.setup(with: message, maximumWidth: maximumContentWidth)
-            self.addTapRecognizer(to: rowView, forFileAt: self.index(of: file, in: files))
+            rowView.onPlay = { [weak self, weak rowView] in
+                guard let self, rowView != nil else { return }
+                self.delegate?.groupedFilePreviewView(self, didSelectFileAt: index)
+            }
+            self.addTapRecognizer(to: rowView, forFileAt: index)
 
             self.fileRowViews.append(rowView)
             self.fileRows.addArrangedSubview(rowView)
