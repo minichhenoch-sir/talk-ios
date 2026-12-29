@@ -17,6 +17,7 @@ import SwiftUI
     public var presentKeyboardOnAppear = false
     public var chatController: NCChatController
     public var highlightMessageId = 0
+    private lazy var unreadElsewhereIndicator = UnreadElsewhereIndicator(viewController: self, accountId: self.account.accountId, roomToken: self.room.token)
     public var presentThreadOnAppear = 0
     public var presentPrivateReplyOnAppear: String?
     public var presentFailedShareOnAppear: String?
@@ -678,6 +679,8 @@ import SwiftUI
     public override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
+        self.unreadElsewhereIndicator.start()
+
         if self.presentKeyboardOnAppear {
             self.presentKeyboard(true)
             self.presentKeyboardOnAppear = false
@@ -1027,6 +1030,7 @@ import SwiftUI
         super.viewWillDisappear(animated)
 
         self.saveLastReadMessage()
+        self.unreadElsewhereIndicator.stop()
     }
 
     public override func viewDidDisappear(_ animated: Bool) {
