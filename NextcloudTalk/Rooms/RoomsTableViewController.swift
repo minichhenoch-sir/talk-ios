@@ -174,6 +174,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         notificationCenter.addObserver(self, selector: #selector(userHasThreadsUpdated(_:)), name: .NCUserHasThreadsFlagUpdated, object: nil)
         notificationCenter.addObserver(self, selector: #selector(conversationTagsUpdated(_:)), name: .NCConversationTagsUpdated, object: nil)
         notificationCenter.addObserver(self, selector: #selector(backgroundUploadsDidChange(_:)), name: .ChatBackgroundUploaderDidChangeUploads, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(otherAccountsUnreadDidChange(_:)), name: .OtherAccountsUnreadDidChange, object: nil)
     }
 
     private func configureFilterButtonInToolbar() {
@@ -306,6 +307,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
         adaptInterface(forAppState: NCConnectionController.shared.appState)
         adaptInterface(forConnectionState: NCConnectionController.shared.connectionState)
+        OtherAccountsUnreadMonitor.shared.start()
 
         if NCSettingsController.sharedInstance().isContactSyncEnabled() && NCDatabaseManager.sharedInstance().serverHasTalkCapability(.phonebookSearch) {
             NCContactsManager.sharedInstance().searchInServer(forAddressBookContacts: false)
@@ -332,6 +334,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         super.viewWillDisappear(animated)
 
         stopRefreshRoomsTimer()
+        OtherAccountsUnreadMonitor.shared.stop()
 
         // A pushed chat shows its own player bar
         audioPlayerBarHost.isSuspended = true
@@ -489,6 +492,13 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         }
     }
 
+    @objc private func otherAccountsUnreadDidChange(_ notification: Notification) {
+        guard profileButton != nil else { return }
+
+        setUnreadMessageForInactiveAccountsIndicator()
+        updateAccountPickerMenu()
+    }
+
     @objc private func activeAccountDidChange(_ notification: Notification) {
         DispatchQueue.main.async {
             self.activeFilter = .all
@@ -621,8 +631,8 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                 if var image = accountImage {
                     image = NCUtils.roundedImage(fromImage: image, traitCollection: self.traitCollection)
 
-                    // Draw a red circle to the image in case we have unread notifications for that account
-                    if account.unreadNotification {
+                    // Draw a red circle to the image in case we have unread notifications or conversations for that account
+                    if account.unreadNotification || OtherAccountsUnreadMonitor.shared.unreadConversations(forAccountId: account.accountId) > 0 {
                         UIGraphicsBeginImageContextWithOptions(CGSize(width: 82, height: 82), false, 3)
                         let context = UIGraphicsGetCurrentContext()
                         image.draw(in: CGRect(x: 0, y: 4, width: 78, height: 78))
@@ -643,7 +653,11 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                     NCSettingsController.sharedInstance().setActiveAccountWithAccountId(account.accountId)
                 }
 
-                if account.unreadBadgeNumber > 0 {
+                let unreadConversations = OtherAccountsUnreadMonitor.shared.unreadConversations(forAccountId: account.accountId)
+
+                if unreadConversations > 0 {
+                    switchAccountAction.subtitle = String.localizedStringWithFormat(NSLocalizedString("%ld conversations with unread messages", comment: "Accessibility label for unread counter on a tag filter"), unreadConversations)
+                } else if account.unreadBadgeNumber > 0 {
                     switchAccountAction.subtitle = String.localizedStringWithFormat(NSLocalizedString("%ld notifications", comment: ""), account.unreadBadgeNumber)
                 } else {
                     switchAccountAction.subtitle = account.server.replacingOccurrences(of: "https://", with: "")
@@ -1470,12 +1484,23 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
     }
 
     private func setUnreadMessageForInactiveAccountsIndicator() {
-        let inactiveUnreadCount = NCDatabaseManager.sharedInstance().numberOfInactiveAccountsWithUnreadNotifications()
+        let monitor = OtherAccountsUnreadMonitor.shared
+        let inactiveUnreadCount = NCDatabaseManager.sharedInstance().inactiveAccounts().filter {
+            $0.unreadNotification || monitor.unreadConversations(forAccountId: $0.accountId) > 0
+        }.count
+
         if inactiveUnreadCount > 0 {
             if #available(iOS 26.0, *) {
                 settingsButton.badge = .count(inactiveUnreadCount)
             } else {
                 setLegacyBadge(count: inactiveUnreadCount)
+            }
+        } else {
+            // Unread conversations can be read elsewhere while the list is open
+            if #available(iOS 26.0, *) {
+                settingsButton.badge = nil
+            } else {
+                legacyBadge?.removeFromSuperview()
             }
         }
     }
