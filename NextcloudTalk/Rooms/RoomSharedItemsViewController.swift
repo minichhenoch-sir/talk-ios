@@ -16,18 +16,23 @@ class RoomSharedItemsViewController: UIViewController,
                                      WaterfallLayoutDelegate,
                                      MediaViewerMessageSource,
                                      SharedAudioCellDelegate,
-                                     AVAudioPlayerDelegate,
                                      QLPreviewControllerDelegate,
                                      QLPreviewControllerDataSource,
                                      VLCKitVideoViewControllerDelegate {
 
+    private struct ItemRow {
+        let message: NCChatMessage
+        /// Only for shared links, a message with several links gets a row for each
+        var link: String?
+    }
+
     private struct ItemSection {
         let month: DateComponents?
         let title: String?
-        var items: [NCChatMessage]
+        var items: [ItemRow]
     }
 
-    private static let itemTypeOrder = [kSharedItemTypeMedia, kSharedItemTypeFile, kSharedItemTypeVoice, kSharedItemTypeAudio,
+    private static let itemTypeOrder = [kSharedItemTypeMedia, kSharedItemTypeFile, kSharedItemTypeLink, kSharedItemTypeVoice, kSharedItemTypeAudio,
                                         kSharedItemTypeRecording, kSharedItemTypeLocation, kSharedItemTypePoll,
                                         kSharedItemTypeDeckcard, kSharedItemTypePinned, kSharedItemTypeOther]
 
@@ -53,6 +58,9 @@ class RoomSharedItemsViewController: UIViewController,
     private var currentItemType: String = "all"
     /// All loaded items of the current type, newest first
     private var currentItems: [NCChatMessage] = []
+    private var linkReferences: [String: [String: Any]] = [:]
+    /// Also links without a preview, so they aren't requested again
+    private var requestedLinks: Set<String> = []
     private var sections: [ItemSection] = []
     private var currentLastItemId: Int = -1
     // False until a type is picked, so scroll callbacks before the overview arrives don't request the "all" placeholder type
@@ -62,11 +70,7 @@ class RoomSharedItemsViewController: UIViewController,
     private var generation = 0
     private var loadTask: URLSessionDataTask?
 
-    private var audioPlayer: AVAudioPlayer?
-    private var audioPlayerMessageId: Int?
     // The last play request, so a slow download doesn't start playing over a newer one
-    private var pendingAudioMessageId: Int?
-    private var audioProgressTimer: Timer?
 
     private var previewControllerFilePath: String = ""
     private var isPreviewControllerShown: Bool = false
@@ -97,6 +101,7 @@ class RoomSharedItemsViewController: UIViewController,
         tableView.register(SharedFileCell.self, forCellReuseIdentifier: SharedFileCell.identifier)
         tableView.register(SharedAudioCell.self, forCellReuseIdentifier: SharedAudioCell.identifier)
         tableView.register(SharedLocationCell.self, forCellReuseIdentifier: SharedLocationCell.identifier)
+        tableView.register(SharedLinkCell.self, forCellReuseIdentifier: SharedLinkCell.identifier)
         tableView.estimatedRowHeight = 80
         return tableView
     }()
@@ -106,7 +111,8 @@ class RoomSharedItemsViewController: UIViewController,
         layout.delegate = self
         layout.interItemSpacing = 12
         layout.lineSpacing = 12
-        layout.sectionInset = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
+        layout.sectionInset = UIEdgeInsets(top: 0, left: 12, bottom: 8, right: 12)
+        layout.pinsSectionHeaders = true
         return layout
     }()
 
@@ -160,6 +166,10 @@ class RoomSharedItemsViewController: UIViewController,
 
         NCAppBranding.styleViewController(self)
 
+        NotificationCenter.default.addObserver(self, selector: #selector(audioPlayerStateDidChange(_:)), name: .ChatAudioPlayerStateDidChange, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(audioPlayerStateDidChange(_:)), name: .ChatAudioPlayerProgressDidChange, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(audioPlayerCannotPlayTrack(_:)), name: .ChatAudioPlayerCannotPlayFormat, object: nil)
+
         self.navigationItem.title = NSLocalizedString("Shared items", comment: "")
         self.view.backgroundColor = .systemGroupedBackground
 
@@ -209,27 +219,6 @@ class RoomSharedItemsViewController: UIViewController,
         })
     }
 
-    // Not viewWillDisappear, an interactive back swipe can still be cancelled there
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-
-        // Room info is often a sheet, swiping that down only marks the presented controller further up
-        var viewController: UIViewController? = self
-        while let current = viewController {
-            if current.isMovingFromParent || current.isBeingDismissed {
-                self.stopAudio()
-                return
-            }
-
-            viewController = current.parent
-        }
-    }
-
-    deinit {
-        // A scheduled timer is kept alive by its run loop, not by us
-        self.audioProgressTimer?.invalidate()
-    }
-
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()
 
@@ -273,7 +262,6 @@ class RoomSharedItemsViewController: UIViewController,
 
     func setupViewForItemType(itemType: String) {
         self.loadTask?.cancel()
-        self.stopAudio()
 
         self.generation += 1
         self.currentItemType = itemType
@@ -392,33 +380,49 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     private func appendItems(_ items: [NCChatMessage]) {
-        guard !items.isEmpty else { return }
+        let isLinkType = self.currentItemType == kSharedItemTypeLink
+        var rows: [ItemRow] = []
 
-        self.currentItems.append(contentsOf: items)
+        for message in items {
+            // Only empty if our link rules ever differ from the server's
+            let messageRows = isLinkType ? NCUtils.links(in: message.message ?? "").map { ItemRow(message: message, link: $0) } : [ItemRow(message: message)]
+
+            guard !messageRows.isEmpty else { continue }
+
+            self.currentItems.append(message)
+            rows.append(contentsOf: messageRows)
+        }
+
+        guard !rows.isEmpty else { return }
 
         // Read first, so UIKit checks the insert against its real counts even if it never loaded them
         let oldSectionCount = self.isShowingMedia ? self.collectionView.numberOfSections : self.sections.count
         var insertedIndexPaths: [IndexPath] = []
 
-        for message in items {
-            let date = Date(timeIntervalSince1970: TimeInterval(message.timestamp))
+        for row in rows {
+            let date = Date(timeIntervalSince1970: TimeInterval(row.message.timestamp))
             // Pinned messages are ordered by when they were pinned, months would chop them up
             let month = self.currentItemType == kSharedItemTypePinned ? nil : Calendar.current.dateComponents([.year, .month], from: date)
 
             if let lastSection = self.sections.indices.last, self.sections[lastSection].month == month {
-                self.sections[lastSection].items.append(message)
+                self.sections[lastSection].items.append(row)
 
                 if lastSection < oldSectionCount {
                     insertedIndexPaths.append(IndexPath(item: self.sections[lastSection].items.count - 1, section: lastSection))
                 }
             } else {
                 let title = month == nil ? nil : Self.monthFormatter.string(from: date)
-                self.sections.append(ItemSection(month: month, title: title, items: [message]))
+                self.sections.append(ItemSection(month: month, title: title, items: [row]))
             }
         }
 
         guard self.isShowingMedia else {
             self.tableView.reloadData()
+
+            if isLinkType {
+                self.resolveReferences(for: rows.compactMap(\.link))
+            }
+
             return
         }
 
@@ -478,6 +482,8 @@ class RoomSharedItemsViewController: UIViewController,
             return NSLocalizedString("Deck cards", comment: "")
         case kSharedItemTypeFile:
             return NSLocalizedString("Files", comment: "")
+        case kSharedItemTypeLink:
+            return NSLocalizedString("Links", comment: "Category of shared items in a conversation: messages containing links")
         case kSharedItemTypeMedia:
             return NSLocalizedString("Media", comment: "Category of shared items in a conversation: images and videos")
         case kSharedItemTypeLocation:
@@ -536,12 +542,16 @@ class RoomSharedItemsViewController: UIViewController,
         return 1
     }
 
-    private func message(at indexPath: IndexPath) -> NCChatMessage? {
+    private func row(at indexPath: IndexPath) -> ItemRow? {
         guard indexPath.section < self.sections.count,
               indexPath.item < self.sections[indexPath.section].items.count
         else { return nil }
 
         return self.sections[indexPath.section].items[indexPath.item]
+    }
+
+    private func message(at indexPath: IndexPath) -> NCChatMessage? {
+        return self.row(at: indexPath)?.message
     }
 
     private func presentMedia(of message: NCChatMessage) {
@@ -561,7 +571,7 @@ class RoomSharedItemsViewController: UIViewController,
 
         self.mediaViewController = mediaViewController
         self.mediaViewerReachedLoadedEnd = false
-        self.stopAudio()
+        ChatAudioPlayer.shared.pause()
         self.present(navController, interactiveDismissalType: .standard)
     }
 
@@ -594,83 +604,51 @@ class RoomSharedItemsViewController: UIViewController,
 
     // MARK: - Audio
 
+    private func audioKey(of message: NCChatMessage) -> ChatAudioKey? {
+        guard let account = self.room.account else { return nil }
+        return message.chatAudioKey(accountId: account.accountId)
+    }
+
     private func playAudio(of message: NCChatMessage) {
-        if let audioPlayer, self.audioPlayerMessageId == message.messageId {
-            // Otherwise a still running download of another file would take over once it finishes
-            self.pendingAudioMessageId = nil
-            self.startAudioPlayback(audioPlayer)
-            return
-        }
+        guard let account = self.room.account else { return }
 
-        guard let file = message.file(), let account = self.room.account else { return }
+        let player = ChatAudioPlayer.shared
+        let audioMessages = self.currentItems.filter { $0.chatAudioKind != nil }.sorted { $0.messageId < $1.messageId }
 
-        self.pendingAudioMessageId = message.messageId
+        guard let selection = ChatAudioQueue.build(messages: audioMessages, startId: message.messageId, idOf: { $0.messageId }, kindOf: { $0.chatAudioKind }) else { return }
 
-        ChatFileDownloader.shared.downloadFile(withFileId: file.parameterId, fromAccount: account) { [weak self] result in
-            DispatchQueue.main.async {
-                guard let self, self.pendingAudioMessageId == message.messageId else { return }
+        var tracks: [ChatAudioTrack] = []
+        var startIndex = 0
 
-                self.pendingAudioMessageId = nil
+        for (index, queueMessage) in selection.items.enumerated() {
+            guard let track = queueMessage.chatAudioTrack(for: account) else { continue }
 
-                switch result {
-                case .success(let fileStatus):
-                    guard let fileLocalPath = fileStatus.fileLocalPath,
-                          let data = try? Data(contentsOf: URL(fileURLWithPath: fileLocalPath)),
-                          let player = try? AVAudioPlayer(data: data)
-                    else {
-                        // Formats AVAudioPlayer can't play still open in QuickLook or VLC
-                        self.didLoadFile(with: fileStatus)
-                        return
-                    }
-
-                    self.stopAudio()
-
-                    player.delegate = self
-                    self.audioPlayer = player
-                    self.audioPlayerMessageId = message.messageId
-                    self.startAudioPlayback(player)
-                case .failure(.fileUnavailable(let errorDescription)), .failure(.downloadFailed(let errorDescription)):
-                    self.didFailLoadingFile(with: errorDescription)
-                case .failure(.cancelled):
-                    break
-                }
+            if index == selection.startIndex {
+                startIndex = tracks.count
             }
+
+            tracks.append(track)
         }
+
+        guard tracks.indices.contains(startIndex), tracks[startIndex].key.messageId == message.messageId else { return }
+
+        player.play(queue: tracks, startIndex: startIndex)
     }
 
-    private func startAudioPlayback(_ player: AVAudioPlayer) {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback)
-        try? session.setActive(true)
-
-        player.play()
-
-        self.audioProgressTimer?.invalidate()
-        let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
-            self?.updateVisibleAudioCells()
-        }
-        // The common modes keep the progress moving while the list is scrolled
-        RunLoop.main.add(timer, forMode: .common)
-        self.audioProgressTimer = timer
-
+    @objc func audioPlayerStateDidChange(_ notification: Notification) {
         self.updateVisibleAudioCells()
     }
 
-    private func pauseAudio() {
-        self.audioPlayer?.pause()
-        self.audioProgressTimer?.invalidate()
-        self.audioProgressTimer = nil
-        self.updateVisibleAudioCells()
-    }
+    /// Formats the audio player can't play still open in QuickLook or VLC.
+    @objc func audioPlayerCannotPlayTrack(_ notification: Notification) {
+        guard self.viewIfLoaded?.window != nil,
+              let key = notification.userInfo?["key"] as? ChatAudioKey,
+              let message = self.currentItems.first(where: { self.audioKey(of: $0) == key }),
+              let file = message.file()
+        else { return }
 
-    private func stopAudio() {
-        self.pendingAudioMessageId = nil
-        self.audioPlayer?.stop()
-        self.audioPlayer = nil
-        self.audioPlayerMessageId = nil
-        self.audioProgressTimer?.invalidate()
-        self.audioProgressTimer = nil
-        self.updateVisibleAudioCells()
+        ChatAudioPlayer.shared.close()
+        self.downloadFile(file: file)
     }
 
     private func updateVisibleAudioCells() {
@@ -680,11 +658,15 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     private func updatePlayerView(of cell: SharedAudioCell) {
-        if let audioPlayer, cell.messageId != nil, cell.messageId == self.audioPlayerMessageId {
-            cell.playerView.setPlayerProgress(audioPlayer.currentTime, isPlaying: audioPlayer.isPlaying, maximumValue: audioPlayer.duration)
-        } else {
+        guard let messageId = cell.messageId,
+              let message = self.currentItems.first(where: { $0.messageId == messageId }),
+              let key = self.audioKey(of: message)
+        else {
             cell.playerView.resetPlayer()
+            return
         }
+
+        cell.playerView.apply(ChatAudioPlayer.shared.messageState(for: key))
     }
 
     func sharedAudioCellWantsToPlay(_ cell: SharedAudioCell) {
@@ -694,22 +676,19 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     func sharedAudioCellWantsToPause(_ cell: SharedAudioCell) {
-        guard cell.messageId == self.audioPlayerMessageId else { return }
+        guard let message = self.currentItems.first(where: { $0.messageId == cell.messageId }),
+              ChatAudioPlayer.shared.isCurrent(self.audioKey(of: message))
+        else { return }
 
-        self.pauseAudio()
+        ChatAudioPlayer.shared.pause()
     }
 
     func sharedAudioCell(_ cell: SharedAudioCell, wantsToSeekTo time: TimeInterval) {
-        guard let audioPlayer, cell.messageId == self.audioPlayerMessageId else { return }
+        guard let message = self.currentItems.first(where: { $0.messageId == cell.messageId }),
+              ChatAudioPlayer.shared.isCurrent(self.audioKey(of: message))
+        else { return }
 
-        audioPlayer.currentTime = time
-        self.updatePlayerView(of: cell)
-    }
-
-    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        self.audioProgressTimer?.invalidate()
-        self.audioProgressTimer = nil
-        self.updateVisibleAudioCells()
+        ChatAudioPlayer.shared.seek(to: time)
     }
 
     // MARK: - File downloader
@@ -740,7 +719,7 @@ class RoomSharedItemsViewController: UIViewController,
             guard let fileLocalPath = fileStatus.fileLocalPath else { return }
 
             // Whatever opens next plays or shows the file itself
-            self.stopAudio()
+            ChatAudioPlayer.shared.pause()
 
             self.previewControllerFilePath = fileLocalPath
             self.isPreviewControllerShown = true
@@ -816,12 +795,13 @@ class RoomSharedItemsViewController: UIViewController,
     // MARK: - Polls
 
     func presentPoll(pollId: Int) {
+        guard let account = room.account else { return }
+
         let pollViewController = PollVotingView(room: room)
         let navigationViewController = NCNavigationController(rootViewController: pollViewController)
         self.present(navigationViewController, animated: true, completion: nil)
 
-        let activeAccount = NCDatabaseManager.sharedInstance().activeAccount()
-        NCAPIController.sharedInstance().getPoll(withId: pollId, inRoom: room.token, forAccount: activeAccount) { poll, error in
+        NCAPIController.sharedInstance().getPoll(withId: pollId, inRoom: room.token, forAccount: account) { poll, error in
             if let poll = poll, error == nil {
                 pollViewController.updatePoll(poll: poll)
             }
@@ -834,9 +814,53 @@ class RoomSharedItemsViewController: UIViewController,
         NCUtils.openLinkInBrowser(link: link)
     }
 
+    // MARK: - Links
+
+    private func resolveReferences(for links: [String]) {
+        // Classified conversations show no previews
+        guard !self.room.isClassified, let account = self.room.account,
+              NCDatabaseManager.sharedInstance().serverCapabilities(forAccountId: account.accountId)?.referenceApiSupported == true
+        else { return }
+
+        let newLinks = Set(links).subtracting(self.requestedLinks)
+
+        guard !newLinks.isEmpty else { return }
+
+        self.requestedLinks.formUnion(newLinks)
+
+        NCAPIController.sharedInstance().resolveReferences(forUrlStrings: Array(newLinks), forAccount: account) { [weak self] references, _ in
+            guard let self, let references else { return }
+
+            for (link, reference) in references where reference["accessible"] as? Bool == true {
+                self.linkReferences[link] = reference
+            }
+
+            let indexPaths = self.tableView.indexPathsForVisibleRows?.filter { indexPath in
+                guard let link = self.row(at: indexPath)?.link else { return false }
+                return references[link] != nil
+            } ?? []
+
+            if !indexPaths.isEmpty {
+                self.tableView.reloadRows(at: indexPaths, with: .none)
+            }
+        }
+    }
+
+    /// Like links in the chat: rooms open in Talk, instance files in the Nextcloud app
+    private func open(link: String) {
+        if NCUtils.isInstanceRoomLink(link: link), let roomToken = URL(string: link)?.lastPathComponent {
+            NCRoomsManager.shared.startChat(withRoomToken: roomToken)
+        } else if NCUtils.isNextcloudAppInstalled(), let server = self.room.account?.server,
+           let fileId = NCUtils.instanceFileId(fromLink: link, serverUrl: server) {
+            NCUtils.openFileInNextcloudApp(fileId: fileId)
+        } else {
+            NCUtils.openLinkInBrowser(link: link)
+        }
+    }
+
     // MARK: - Message context
 
-    private func contextMenuConfiguration(for message: NCChatMessage, identifier: NSCopying) -> UIContextMenuConfiguration? {
+    private func contextMenuConfiguration(for message: NCChatMessage, link: String? = nil, identifier: NSCopying) -> UIContextMenuConfiguration? {
         // The preview shows the context of the message, which is not available without the context endpoint
         guard self.room.supportsMessageContext else { return nil }
 
@@ -857,11 +881,19 @@ class RoomSharedItemsViewController: UIViewController,
 
             return nil
         }, actionProvider: { _ in
-            UIMenu(children: [UIAction(title: NSLocalizedString("Open", comment: "Context menu action to open a shared file")) { _ in
+            var actions = [UIAction(title: NSLocalizedString("Show in chat", comment: "Context menu action to show a shared item in the conversation"), image: UIImage(systemName: "text.bubble")) { _ in
                 DispatchQueue.main.async {
                     self.presentPreviewChatViewController()
                 }
-            }])
+            }]
+
+            if let link {
+                actions.append(UIAction(title: NSLocalizedString("Copy link", comment: ""), image: UIImage(systemName: "doc.on.doc")) { _ in
+                    UIPasteboard.general.string = link
+                })
+            }
+
+            return UIMenu(children: actions)
         })
     }
 
@@ -897,7 +929,7 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     private enum RowKind {
-        case audio, file, location, other
+        case audio, file, link, location, other
     }
 
     private func rowKind(for message: NCChatMessage) -> RowKind {
@@ -907,6 +939,8 @@ class RoomSharedItemsViewController: UIViewController,
             return NCUtils.isAudio(fileType: message.file()?.mimetype ?? "") ? .audio : .file
         case kSharedItemTypeFile:
             return .file
+        case kSharedItemTypeLink:
+            return .link
         case kSharedItemTypeLocation:
             return .location
         default:
@@ -923,7 +957,9 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let message = self.message(at: indexPath) else { return UITableViewCell() }
+        guard let row = self.row(at: indexPath) else { return UITableViewCell() }
+
+        let message = row.message
 
         switch self.rowKind(for: message) {
         case .audio:
@@ -947,6 +983,16 @@ class RoomSharedItemsViewController: UIViewController,
         case .location:
             let cell = tableView.dequeueReusableCell(withIdentifier: SharedLocationCell.identifier, for: indexPath)
             (cell as? SharedLocationCell)?.configure(with: message)
+
+            return cell
+        case .link:
+            let cell = tableView.dequeueReusableCell(withIdentifier: SharedLinkCell.identifier, for: indexPath)
+
+            if let linkCell = cell as? SharedLinkCell, let link = row.link {
+                // Like the web, every kind of reference is shown as its Open Graph preview
+                let openGraph = self.linkReferences[link]?["openGraphObject"] as? [String: Any]
+                linkCell.configure(with: message, link: link, openGraph: openGraph)
+            }
 
             return cell
         case .other:
@@ -984,9 +1030,9 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     func tableView(_ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
-        guard let message = self.message(at: indexPath) else { return nil }
+        guard let row = self.row(at: indexPath) else { return nil }
 
-        return self.contextMenuConfiguration(for: message, identifier: indexPath as NSCopying)
+        return self.contextMenuConfiguration(for: row.message, link: row.link, identifier: indexPath as NSCopying)
     }
 
     func tableView(_ tableView: UITableView, willPerformPreviewActionForMenuWith configuration: UIContextMenuConfiguration, animator: UIContextMenuInteractionCommitAnimating) {
@@ -996,14 +1042,16 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        guard let message = self.message(at: indexPath) else { return }
+        guard let row = self.row(at: indexPath) else { return }
+
+        let message = row.message
 
         self.tableView.deselectRow(at: indexPath, animated: true)
 
         switch self.rowKind(for: message) {
         case .audio:
-            if self.audioPlayerMessageId == message.messageId, self.audioPlayer?.isPlaying == true {
-                self.pauseAudio()
+            if ChatAudioPlayer.shared.isCurrent(self.audioKey(of: message)), ChatAudioPlayer.shared.state.isPlaying {
+                ChatAudioPlayer.shared.pause()
             } else {
                 self.playAudio(of: message)
             }
@@ -1017,6 +1065,8 @@ class RoomSharedItemsViewController: UIViewController,
             if let geoLocation = message.geoLocation() {
                 presentLocation(location: GeoLocationRichObject(from: geoLocation))
             }
+        case .link:
+            row.link.map { self.open(link: $0) }
         case .other:
             self.openOtherItem(message)
         }

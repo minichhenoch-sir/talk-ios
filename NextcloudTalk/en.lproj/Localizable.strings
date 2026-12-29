@@ -4,6 +4,9 @@
 /* Alice and Bob will receive invitations */
 "%1$@ and %2$@ will receive invitations" = "%1$@ and %2$@ will receive invitations";
 
+/* 'photo.jpg' could not be sent to 'Conversation name' */
+"%1$@ could not be sent to %2$@" = "%1$@ could not be sent to %2$@";
+
 /* 'Alice in Team meeting' - the author of a message and the conversation it was sent in */
 "%1$@ in %2$@" = "%1$@ in %2$@";
 
@@ -72,6 +75,9 @@
 
 /* Time until the user status is cleared */
 "%ld days" = "%ld days";
+
+/* Shown in the conversation list */
+"%ld files failed to send" = "%ld files failed to send";
 
 /* Time until the user status is cleared */
 "%ld hours" = "%ld hours";
@@ -150,6 +156,9 @@
 
 /* No comment provided by engineer. */
 "Accept" = "Accept";
+
+/* Date when a certificate was accepted, e.g. 'Accepted on Oct 31, 2026' */
+"Accepted on %@" = "Accepted on %@";
 
 /* No comment provided by engineer. */
 "Account" = "Account";
@@ -484,6 +493,9 @@
 /* No comment provided by engineer. */
 "Away" = "Away";
 
+/* No comment provided by engineer. */
+"Back 15 seconds" = "Back 15 seconds";
+
 /* Ban a user/guest */
 "Ban" = "Ban";
 
@@ -592,6 +604,9 @@
 /* No comment provided by engineer. */
 "Cancel" = "Cancel";
 
+/* Stop uploading a file that is shared in the background */
+"Cancel upload" = "Cancel upload";
+
 /* No comment provided by engineer. */
 "Cancelled call from another account" = "Cancelled call from another account";
 
@@ -600,6 +615,12 @@
 
 /* No comment provided by engineer. */
 "Capabilities" = "Capabilities";
+
+/* No comment provided by engineer. */
+"Certificates" = "Certificates";
+
+/* No comment provided by engineer. */
+"Certificates you chose to trust for servers whose identity could not be verified. Each certificate is only trusted for the server it was accepted for." = "Certificates you chose to trust for servers whose identity could not be verified. Each certificate is only trusted for the server it was accepted for.";
 
 /* No comment provided by engineer. */
 "Change password" = "Change password";
@@ -633,6 +654,9 @@
 
 /* No comment provided by engineer. */
 "Close" = "Close";
+
+/* No comment provided by engineer. */
+"Close player" = "Close player";
 
 /* Code block */
 "Code" = "Code";
@@ -699,6 +723,9 @@
 
 /* No comment provided by engineer. */
 "Copy" = "Copy";
+
+/* No comment provided by engineer. */
+"Copy link" = "Copy link";
 
 /* No comment provided by engineer. */
 "Copy message link" = "Copy message link";
@@ -842,6 +869,9 @@
 "Could not start group conversation" = "Could not start group conversation";
 
 /* No comment provided by engineer. */
+"Could not switch to the other conversation" = "Could not switch to the other conversation";
+
+/* No comment provided by engineer. */
 "Could not update tags" = "Could not update tags";
 
 /* Generic 'Create' button label (e.g. new conversation, new tag) */
@@ -974,6 +1004,9 @@
 "Do you really want to log out from this account?" = "Do you really want to log out from this account?";
 
 /* No comment provided by engineer. */
+"Do you really want to remove the certificate for “%@”? It will remain trusted until the app is restarted." = "Do you really want to remove the certificate for “%@”? It will remain trusted until the app is restarted.";
+
+/* No comment provided by engineer. */
 "Do you really want to remove this account?" = "Do you really want to remove this account?";
 
 /* No comment provided by engineer. */
@@ -1005,6 +1038,9 @@
 
 /* No comment provided by engineer. */
 "Double tap to change who can modify the shared files" = "Double tap to change who can modify the shared files";
+
+/* No comment provided by engineer. */
+"Double tap to choose which screen share is shown" = "Double tap to choose which screen share is shown";
 
 /* No comment provided by engineer. */
 "Double tap to discard the changes" = "Double tap to discard the changes";
@@ -1058,6 +1094,9 @@
 "Double tap to lower hand" = "Double tap to lower hand";
 
 /* No comment provided by engineer. */
+"Double tap to minimize the video of the presenter" = "Double tap to minimize the video of the presenter";
+
+/* No comment provided by engineer. */
 "Double tap to open file browser" = "Double tap to open file browser";
 
 /* No comment provided by engineer. */
@@ -1077,6 +1116,9 @@
 
 /* No comment provided by engineer. */
 "Double tap to show or hide chat view" = "Double tap to show or hide chat view";
+
+/* No comment provided by engineer. */
+"Double tap to show the video of the presenter" = "Double tap to show the video of the presenter";
 
 /* No comment provided by engineer. */
 "Double tap to start a video call" = "Double tap to start a video call";
@@ -1248,6 +1290,9 @@
 
 /* No comment provided by engineer. */
 "Forward" = "Forward";
+
+/* No comment provided by engineer. */
+"Forward 15 seconds" = "Forward 15 seconds";
 
 /* No comment provided by engineer. */
 "Forward to" = "Forward to";
@@ -1440,6 +1485,9 @@
 
 /* No comment provided by engineer. */
 "Linked file" = "Linked file";
+
+/* Category of shared items in a conversation: messages containing links */
+"Links" = "Links";
 
 /* No comment provided by engineer. */
 "Load more results" = "Load more results";
@@ -1670,6 +1718,9 @@
 /* Placeholder for the name of a new tag */
 "New tag" = "New tag";
 
+/* No comment provided by engineer. */
+"Next" = "Next";
+
 /* Remind me next week about that message */
 "Next week" = "Next week";
 
@@ -1678,6 +1729,9 @@
 
 /* No comment provided by engineer. */
 "No" = "No";
+
+/* No comment provided by engineer. */
+"No accepted certificates" = "No accepted certificates";
 
 /* No comment provided by engineer. */
 "No actions available" = "No actions available";
@@ -1832,6 +1886,9 @@
 /* No comment provided by engineer. */
 "Open in Maps" = "Open in Maps";
 
+/* No comment provided by engineer. */
+"Opens the player" = "Opens the player";
+
 /* A menu to show additional options for the current conversation */
 "Option menu" = "Option menu";
 
@@ -1885,6 +1942,9 @@
 "Password protection" = "Password protection";
 
 /* No comment provided by engineer. */
+"Pause" = "Pause";
+
+/* No comment provided by engineer. */
 "Pending invitations" = "Pending invitations";
 
 /* No comment provided by engineer. */
@@ -1924,6 +1984,12 @@
 "Play" = "Play";
 
 /* No comment provided by engineer. */
+"Playback position" = "Playback position";
+
+/* No comment provided by engineer. */
+"Playback speed" = "Playback speed";
+
+/* No comment provided by engineer. */
 "Please check that you entered a valid server address." = "Please check that you entered a valid server address.";
 
 /* No comment provided by engineer. */
@@ -1959,8 +2025,14 @@
 /* No comment provided by engineer. */
 "Polls" = "Polls";
 
+/* Files are prepared for being uploaded in the background */
+"Preparing upload" = "Preparing upload";
+
 /* No comment provided by engineer. */
 "Preview" = "Preview";
+
+/* No comment provided by engineer. */
+"Previous" = "Previous";
 
 /* No comment provided by engineer. */
 "Privacy" = "Privacy";
@@ -2047,6 +2119,9 @@
 "Remove account" = "Remove account";
 
 /* No comment provided by engineer. */
+"Remove certificate" = "Remove certificate";
+
+/* No comment provided by engineer. */
 "Remove from favorites" = "Remove from favorites";
 
 /* No comment provided by engineer. */
@@ -2066,6 +2141,15 @@
 
 /* No comment provided by engineer. */
 "Rename tag" = "Rename tag";
+
+/* No comment provided by engineer. */
+"Repeat all" = "Repeat all";
+
+/* No comment provided by engineer. */
+"Repeat off" = "Repeat off";
+
+/* No comment provided by engineer. */
+"Repeat one" = "Repeat one";
 
 /* Replacement in case of out of office */
 "Replacement" = "Replacement";
@@ -2116,6 +2200,9 @@
    Retry downloading the original file */
 "Retry" = "Retry";
 
+/* Start uploading a file now that waits to be retried later */
+"Retry now" = "Retry now";
+
 /* Save conversation description */
 "Save" = "Save";
 
@@ -2145,6 +2232,9 @@
 
 /* No comment provided by engineer. */
 "Scheduled messages" = "Scheduled messages";
+
+/* No comment provided by engineer. */
+"Screen share of %@" = "Screen share of %@";
 
 /* No comment provided by engineer. */
 "Screensharing stopped" = "Screensharing stopped";
@@ -2272,8 +2362,17 @@
 /* No comment provided by engineer. */
 "Short absence status is too long" = "Short absence status is too long";
 
+/* Context menu action to show a shared item in the conversation */
+"Show in chat" = "Show in chat";
+
+/* No comment provided by engineer. */
+"Show message" = "Show message";
+
 /* No comment provided by engineer. */
 "Show more…" = "Show more…";
+
+/* No comment provided by engineer. */
+"Shuffle" = "Shuffle";
 
 /* No comment provided by engineer. */
 "Signaling" = "Signaling";
@@ -2417,6 +2516,15 @@
 "The app is too old and no longer supported by this server." = "The app is too old and no longer supported by this server.";
 
 /* No comment provided by engineer. */
+"The audio could not be loaded. Check your internet connection." = "The audio could not be loaded. Check your internet connection.";
+
+/* No comment provided by engineer. */
+"The audio could not be played" = "The audio could not be played";
+
+/* No comment provided by engineer. */
+"The audio file is no longer available" = "The audio file is no longer available";
+
+/* No comment provided by engineer. */
 "The call for this event ended. Do you want to delete this conversation for everyone?" = "The call for this event ended. Do you want to delete this conversation for everyone?";
 
 /* No comment provided by engineer. */
@@ -2429,7 +2537,13 @@
 "The call might be recorded" = "The call might be recorded";
 
 /* No comment provided by engineer. */
+"The certificate of this server has changed since you last accepted it. Do you want to connect to the server anyway?" = "The certificate of this server has changed since you last accepted it. Do you want to connect to the server anyway?";
+
+/* No comment provided by engineer. */
 "The password is wrong" = "The password is wrong";
+
+/* No comment provided by engineer. */
+"The recording is no longer available" = "The recording is no longer available";
 
 /* No comment provided by engineer. */
 "The recording might include your voice, video from camera, and screen share. Your consent is required before joining the call." = "The recording might include your voice, video from camera, and screen share. Your consent is required before joining the call.";
@@ -2439,6 +2553,9 @@
 
 /* No comment provided by engineer. */
 "There is no account for user %@ in server %@ configured in this app." = "There is no account for user %1$@ in server %2$@ configured in this app.";
+
+/* No comment provided by engineer. */
+"This audio format is not supported" = "This audio format is not supported";
 
 /* No comment provided by engineer. */
 "This call is being recorded" = "This call is being recorded";
@@ -2653,6 +2770,9 @@
 /* Join a call in video call mode */
 "Video call" = "Video call";
 
+/* Accessibility label of the presenter video shown during a screen share */
+"Video of %@" = "Video of %@";
+
 /* No comment provided by engineer. */
 "Video quality" = "Video quality";
 
@@ -2661,6 +2781,9 @@
 
 /* Conversation visibility settings */
 "Visibility" = "Visibility";
+
+/* No comment provided by engineer. */
+"Voice message" = "Voice message";
 
 /* No comment provided by engineer. */
 "Voice messages" = "Voice messages";

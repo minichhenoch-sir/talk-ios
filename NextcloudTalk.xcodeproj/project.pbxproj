@@ -54,7 +54,6 @@
 		1F77A5EF2AB9A41E007B6037 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A5EE2AB9A41E007B6037 /* SDWebImage */; };
 		1F77A5F12AB9A423007B6037 /* SDWebImageSVGKitPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A5F02AB9A423007B6037 /* SDWebImageSVGKitPlugin */; };
 		1F77A6002AB9A50D007B6037 /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A5FF2AB9A50D007B6037 /* NextcloudKit */; };
-		1F77A6032AB9A56D007B6037 /* NotificationCenterNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */; };
 		1F77A60C2AB9A5BE007B6037 /* CDMarkdownKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A60B2AB9A5BE007B6037 /* CDMarkdownKit */; };
 		1F7AE07829142CA1009F72AD /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F7AE07729142CA1009F72AD /* NextcloudKit */; };
 		1F7AE07A29142E62009F72AD /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F7AE07929142E62009F72AD /* NextcloudKit */; };
@@ -72,7 +71,6 @@
 		1FA5CE0F2E9A1F0100AB1002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA5CE0E2E9A1F0100AB1001 /* SceneDelegate.swift */; };
 		1FA93DA52D70FCC200DF6CDF /* TalkIntents.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = 1FA93D9C2D70FCC200DF6CDF /* TalkIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1FA93DCD2D71004500DF6CDF /* RLMSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FAB2EEF2AD1EAA3001214EB /* RLMSupport.swift */; };
-		1FA93DE32D7100DC00DF6CDF /* NotificationCenterNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */; };
 		1FA93DE52D71010F00DF6CDF /* CDMarkdownKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1FA93DE42D71010F00DF6CDF /* CDMarkdownKit */; };
 		1FA93DE72D71011400DF6CDF /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1FA93DE62D71011400DF6CDF /* NextcloudKit */; };
 		1FA93DE92D71011800DF6CDF /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 1FA93DE82D71011800DF6CDF /* Realm */; };
@@ -118,9 +116,6 @@
 		2C349B822D71A03B004EC882 /* SwiftyXMLParser in Frameworks */ = {isa = PBXBuildFile; productRef = 2C349B812D71A03B004EC882 /* SwiftyXMLParser */; };
 		2C349B842D71A058004EC882 /* SwiftyXMLParser in Frameworks */ = {isa = PBXBuildFile; productRef = 2C349B832D71A058004EC882 /* SwiftyXMLParser */; };
 		2C349B862D71A15F004EC882 /* SwiftyXMLParser in Frameworks */ = {isa = PBXBuildFile; productRef = 2C349B852D71A15F004EC882 /* SwiftyXMLParser */; };
-		2C4446F0265D454200DF1DBC /* NotificationCenterNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */; };
-		2C4446F8265D5A0700DF1DBC /* NotificationCenterNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */; };
-		2C4446F9265D5A0700DF1DBC /* NotificationCenterNotifications.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */; };
 		2C477C1628B79D980044DEB4 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 2C477C1828B79D980044DEB4 /* Localizable.stringsdict */; };
 		2C4D7D631F2F7C2C00FF4A0D /* ARDCaptureController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4D7D621F2F7C2C00FF4A0D /* ARDCaptureController.m */; };
 		2C4D7D691F2F7DBC00FF4A0D /* ARDSettingsModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 2C4D7D651F2F7DBC00FF4A0D /* ARDSettingsModel.m */; };
@@ -332,8 +327,6 @@
 		2C0574941EDD9E8E00D9E7F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2C1D13A2253760EE00EC0533 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		2C330373255E6EBC00BDB4E4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		2C4446EE265D454200DF1DBC /* NotificationCenterNotifications.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NotificationCenterNotifications.h; sourceTree = "<group>"; };
-		2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NotificationCenterNotifications.m; sourceTree = "<group>"; };
 		2C477C1728B79D980044DEB4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		2C4CDCD326AF16650023F403 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2C4CDCD426AF16650023F403 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -508,9 +501,11 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Common/TestConstants.swift,
-				UI/AAAALoginTest.swift,
 				UI/UICallTest.swift,
+				UI/UILoginTest.swift,
 				UI/UIRoomTest.swift,
+				UI/UITestCase.swift,
+				UI/UITestServer.swift,
 				UI/XCTestCaseExtensions.swift,
 				UI/XCUIElementExtensions.swift,
 				UI/XCUIElementQueryExtensions.swift,
@@ -520,9 +515,11 @@
 		1F8978172DB0F76100E8114D /* Exceptions for "NextcloudTalkTests" folder in "NextcloudTalkTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				UI/AAAALoginTest.swift,
 				UI/UICallTest.swift,
+				UI/UILoginTest.swift,
 				UI/UIRoomTest.swift,
+				UI/UITestCase.swift,
+				UI/UITestServer.swift,
 				UI/XCTestCaseExtensions.swift,
 				UI/XCUIElementExtensions.swift,
 				UI/XCUIElementQueryExtensions.swift,
@@ -557,6 +554,7 @@
 				"Chat cells/AutoCompletionTableViewCell.swift",
 				"Chat cells/EmojiUtils.swift",
 				"Chat cells/SwiftMarkdownObjCBridge.swift",
+				"Chat upload/ChatBackgroundUploader.swift",
 				"Chat upload/ChatFileUpload.swift",
 				"Chat upload/ChatFileUploadDestination.swift",
 				"Chat upload/ChatFileUploader.swift",
@@ -636,7 +634,7 @@
 			membershipExceptions = (
 				ABContact.m,
 				NCContact.m,
-				NCUser.m,
+				NCUser.swift,
 			);
 			target = 2CC0014E24A1F0E900A20167 /* NotificationServiceExtension */;
 		};
@@ -645,7 +643,7 @@
 			membershipExceptions = (
 				ABContact.m,
 				NCContact.m,
-				NCUser.m,
+				NCUser.swift,
 			);
 			target = 2C62AFA224C08845007E460A /* ShareExtension */;
 		};
@@ -654,7 +652,7 @@
 			membershipExceptions = (
 				ABContact.m,
 				NCContact.m,
-				NCUser.m,
+				NCUser.swift,
 			);
 			target = 1FF2FD5A2AB99CCB000C9905 /* BroadcastUploadExtension */;
 		};
@@ -663,7 +661,7 @@
 			membershipExceptions = (
 				ABContact.m,
 				NCContact.m,
-				NCUser.m,
+				NCUser.swift,
 			);
 			target = 1FA93D9B2D70FCC200DF6CDF /* TalkIntents */;
 		};
@@ -749,10 +747,10 @@
 				CurrentUserAbsence.swift,
 				NCAppBranding.m,
 				NCAppBrandingExtensions.swift,
-				NCKeyChainController.m,
+				NCKeyChainController.swift,
 				NCLog.swift,
 				NCUserDefaults.swift,
-				NCUserStatus.m,
+				NCUserStatus.swift,
 				NCUtils.swift,
 				UserAbsence.swift,
 			);
@@ -764,10 +762,10 @@
 				CurrentUserAbsence.swift,
 				NCAppBranding.m,
 				NCAppBrandingExtensions.swift,
-				NCKeyChainController.m,
+				NCKeyChainController.swift,
 				NCLog.swift,
 				NCUserDefaults.swift,
-				NCUserStatus.m,
+				NCUserStatus.swift,
 				NCUtils.swift,
 				UserAbsence.swift,
 			);
@@ -779,9 +777,9 @@
 				CurrentUserAbsence.swift,
 				NCAppBranding.m,
 				NCAppBrandingExtensions.swift,
-				NCKeyChainController.m,
+				NCKeyChainController.swift,
 				NCLog.swift,
-				NCUserStatus.m,
+				NCUserStatus.swift,
 				NCUtils.swift,
 				UserAbsence.swift,
 			);
@@ -793,10 +791,10 @@
 				CurrentUserAbsence.swift,
 				NCAppBranding.m,
 				NCAppBrandingExtensions.swift,
-				NCKeyChainController.m,
+				NCKeyChainController.swift,
 				NCLog.swift,
 				NCUserDefaults.swift,
-				NCUserStatus.m,
+				NCUserStatus.swift,
 				NCUtils.swift,
 				UserAbsence.swift,
 			);
@@ -913,6 +911,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				NCConnectionController.swift,
+				NCNetworkReachability.swift,
 			);
 			target = 2CC0014E24A1F0E900A20167 /* NotificationServiceExtension */;
 		};
@@ -920,6 +919,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				NCConnectionController.swift,
+				NCNetworkReachability.swift,
 			);
 			target = 2C62AFA224C08845007E460A /* ShareExtension */;
 		};
@@ -927,6 +927,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				NCConnectionController.swift,
+				NCNetworkReachability.swift,
 			);
 			target = 1FF2FD5A2AB99CCB000C9905 /* BroadcastUploadExtension */;
 		};
@@ -934,6 +935,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				NCConnectionController.swift,
+				NCNetworkReachability.swift,
 			);
 			target = 1FA93D9B2D70FCC200DF6CDF /* TalkIntents */;
 		};
@@ -1376,8 +1378,6 @@
 				1FA5CE0E2E9A1F0100AB1001 /* SceneDelegate.swift */,
 				1FDCC3EC29EC7DD400DEB39B /* NextcloudTalk-Bridging-Header-Extensions.h */,
 				2CEDA87E26EF91460044552B /* NextcloudTalk-Bridging-Header.h */,
-				2C4446EE265D454200DF1DBC /* NotificationCenterNotifications.h */,
-				2C4446EF265D454200DF1DBC /* NotificationCenterNotifications.m */,
 				1FE052B82F1C463E00B975FD /* NCTypes.h */,
 				2C0574941EDD9E8E00D9E7F2 /* Info.plist */,
 				1FAB2EEF2AD1EAA3001214EB /* RLMSupport.swift */,
@@ -1658,7 +1658,6 @@
 				2C0574791EDD9E8E00D9E7F2 /* Sources */,
 				2C05747A1EDD9E8E00D9E7F2 /* Frameworks */,
 				2C05747B1EDD9E8E00D9E7F2 /* Resources */,
-				A3C686B1B84C4462F93441AB /* [CP] Copy Pods Resources */,
 				2C8035721F950BA800501B5C /* ShellScript */,
 				2C3F6AB01FBB1ACD00E2705C /* Embed App Extensions */,
 				1FA93DAA2D70FCC200DF6CDF /* Embed ExtensionKit Extensions */,
@@ -2123,27 +2122,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A3C686B1B84C4462F93441AB /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-NextcloudTalk/Pods-NextcloudTalk-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-NextcloudTalk/Pods-NextcloudTalk-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NextcloudTalk/Pods-NextcloudTalk-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		C21100AE204AFC213989DA96 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2224,7 +2202,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1FA93DCD2D71004500DF6CDF /* RLMSupport.swift in Sources */,
-				1FA93DE32D7100DC00DF6CDF /* NotificationCenterNotifications.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2240,7 +2217,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1FF136132BFB6FCD006A6101 /* RLMSupport.swift in Sources */,
-				1F77A6032AB9A56D007B6037 /* NotificationCenterNotifications.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2258,7 +2234,6 @@
 				2C4D7D721F309DA500FF4A0D /* RTCIceCandidate+JSON.m in Sources */,
 				2C9E6CCE1F6F34F000399B7A /* ARDSDPUtils.m in Sources */,
 				2CB304222264775E0053078A /* UIView+SLKAdditions.m in Sources */,
-				2C4446F0265D454200DF1DBC /* NotificationCenterNotifications.m in Sources */,
 				2CB3041A2264775E0053078A /* SLKTextInput+Implementation.m in Sources */,
 				2CB3041B2264775E0053078A /* SLKTextInputbar.m in Sources */,
 				1F66B72C29FA9414003FB168 /* SLKDefaultTypingIndicatorView.m in Sources */,
@@ -2287,7 +2262,6 @@
 				1F35F8E52AEEBC0100044BDA /* SLKInputAccessoryView.m in Sources */,
 				1F35F8E92AEEBC0C00044BDA /* SLKTextView.m in Sources */,
 				1F35F8E82AEEBC0800044BDA /* SLKTextView+SLKAdditions.m in Sources */,
-				2C4446F9265D5A0700DF1DBC /* NotificationCenterNotifications.m in Sources */,
 				1F35F8ED2AEEBC1600044BDA /* UIView+SLKAdditions.m in Sources */,
 				1F35F8EA2AEEBC0E00044BDA /* SLKTextViewController.m in Sources */,
 				1FAB2EF22AD1EAA3001214EB /* RLMSupport.swift in Sources */,
@@ -2301,7 +2275,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1FAB2EF12AD1EAA3001214EB /* RLMSupport.swift in Sources */,
-				2C4446F8265D5A0700DF1DBC /* NotificationCenterNotifications.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2482,12 +2455,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleToolboxForMac\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleWebRTC\"",
-					"\"${PODS_ROOT}/Headers/Public/Protobuf\"",
-					"\"${PODS_ROOT}/Headers/Public/nanopb\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -2526,12 +2493,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleToolboxForMac\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleWebRTC\"",
-					"\"${PODS_ROOT}/Headers/Public/Protobuf\"",
-					"\"${PODS_ROOT}/Headers/Public/nanopb\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -2574,7 +2535,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.TalkIntents;
@@ -2616,7 +2577,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.TalkIntents;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2716,7 +2677,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.BroadcastUploadExtension;
@@ -2761,7 +2722,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.BroadcastUploadExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2910,12 +2871,6 @@
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleToolboxForMac\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleWebRTC\"",
-					"\"${PODS_ROOT}/Headers/Public/Protobuf\"",
-					"\"${PODS_ROOT}/Headers/Public/nanopb\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = NextcloudTalk/Info.plist;
@@ -2925,7 +2880,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -2955,12 +2910,6 @@
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleToolboxForMac\"",
-					"\"${PODS_ROOT}/Headers/Public/GoogleWebRTC\"",
-					"\"${PODS_ROOT}/Headers/Public/Protobuf\"",
-					"\"${PODS_ROOT}/Headers/Public/nanopb\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = NextcloudTalk/Info.plist;
@@ -2970,7 +2919,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -3013,21 +2962,6 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/AFViewShaker\"",
-					"\"${PODS_ROOT}/Headers/Public/BKPasscodeView\"",
-					"\"${PODS_ROOT}/Headers/Public/DBImageColorPicker\"",
-					"\"${PODS_ROOT}/Headers/Public/JDStatusBarNotification\"",
-					"\"${PODS_ROOT}/Headers/Public/MDFInternationalization\"",
-					"\"${PODS_ROOT}/Headers/Public/MaterialComponents\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionAnimator\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionInterchange\"",
-					"\"${PODS_ROOT}/Headers/Public/PulsingHalo\"",
-					"\"${PODS_ROOT}/Headers/Public/Realm\"",
-					"\"${PODS_ROOT}/Headers/Public/SocketRocket\"",
-					"\"${PODS_ROOT}/Headers/Public/Toast\"",
-					"\"${PODS_ROOT}/Headers/Public/UICKeyChainStore\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = ShareExtension/Info.plist;
@@ -3037,25 +2971,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFNetworking\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFViewShaker\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/BKPasscodeView\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/DBImageColorPicker\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/JDStatusBarNotification\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/PulsingHalo\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/Realm\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/SocketRocket\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/Toast\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/UICKeyChainStore\"",
-					"\"${PODS_ROOT}/Realm/core\"",
-				);
-				MARKETING_VERSION = 25.0.2;
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				MARKETING_VERSION = 25.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.ShareExtension;
@@ -3104,21 +3021,6 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/AFViewShaker\"",
-					"\"${PODS_ROOT}/Headers/Public/BKPasscodeView\"",
-					"\"${PODS_ROOT}/Headers/Public/DBImageColorPicker\"",
-					"\"${PODS_ROOT}/Headers/Public/JDStatusBarNotification\"",
-					"\"${PODS_ROOT}/Headers/Public/MDFInternationalization\"",
-					"\"${PODS_ROOT}/Headers/Public/MaterialComponents\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionAnimator\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionInterchange\"",
-					"\"${PODS_ROOT}/Headers/Public/PulsingHalo\"",
-					"\"${PODS_ROOT}/Headers/Public/Realm\"",
-					"\"${PODS_ROOT}/Headers/Public/SocketRocket\"",
-					"\"${PODS_ROOT}/Headers/Public/Toast\"",
-					"\"${PODS_ROOT}/Headers/Public/UICKeyChainStore\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = ShareExtension/Info.plist;
@@ -3128,25 +3030,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFNetworking\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/AFViewShaker\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/BKPasscodeView\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/DBImageColorPicker\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/JDStatusBarNotification\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/PulsingHalo\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/Realm\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/SocketRocket\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/Toast\"",
-					"\"${PODS_CONFIGURATION_BUILD_DIR}/UICKeyChainStore\"",
-					"\"${PODS_ROOT}/Realm/core\"",
-				);
-				MARKETING_VERSION = 25.0.2;
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				MARKETING_VERSION = 25.1.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.ShareExtension;
 				PRODUCT_NAME = ShareExtension;
@@ -3192,21 +3077,6 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/AFViewShaker\"",
-					"\"${PODS_ROOT}/Headers/Public/BKPasscodeView\"",
-					"\"${PODS_ROOT}/Headers/Public/DBImageColorPicker\"",
-					"\"${PODS_ROOT}/Headers/Public/JDStatusBarNotification\"",
-					"\"${PODS_ROOT}/Headers/Public/MDFInternationalization\"",
-					"\"${PODS_ROOT}/Headers/Public/MaterialComponents\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionAnimator\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionInterchange\"",
-					"\"${PODS_ROOT}/Headers/Public/PulsingHalo\"",
-					"\"${PODS_ROOT}/Headers/Public/Realm\"",
-					"\"${PODS_ROOT}/Headers/Public/SocketRocket\"",
-					"\"${PODS_ROOT}/Headers/Public/Toast\"",
-					"\"${PODS_ROOT}/Headers/Public/UICKeyChainStore\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
@@ -3217,7 +3087,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.NotificationServiceExtension;
@@ -3264,21 +3134,6 @@
 				);
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"${PODS_ROOT}/Headers/Public\"",
-					"\"${PODS_ROOT}/Headers/Public/AFNetworking\"",
-					"\"${PODS_ROOT}/Headers/Public/AFViewShaker\"",
-					"\"${PODS_ROOT}/Headers/Public/BKPasscodeView\"",
-					"\"${PODS_ROOT}/Headers/Public/DBImageColorPicker\"",
-					"\"${PODS_ROOT}/Headers/Public/JDStatusBarNotification\"",
-					"\"${PODS_ROOT}/Headers/Public/MDFInternationalization\"",
-					"\"${PODS_ROOT}/Headers/Public/MaterialComponents\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionAnimator\"",
-					"\"${PODS_ROOT}/Headers/Public/MotionInterchange\"",
-					"\"${PODS_ROOT}/Headers/Public/PulsingHalo\"",
-					"\"${PODS_ROOT}/Headers/Public/Realm\"",
-					"\"${PODS_ROOT}/Headers/Public/SocketRocket\"",
-					"\"${PODS_ROOT}/Headers/Public/Toast\"",
-					"\"${PODS_ROOT}/Headers/Public/UICKeyChainStore\"",
 					"\"$(PROJECT_DIR)/ThirdParty\"/**",
 				);
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
@@ -3289,7 +3144,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 25.0.2;
+				MARKETING_VERSION = 25.1.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.nextcloud.Talk.NotificationServiceExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";

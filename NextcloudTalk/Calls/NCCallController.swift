@@ -90,7 +90,24 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
       "internal": #BOOLEAN#,
       "participantPermissions": #INTEGER#,
      */
-    private var usersInRoom = [[String: Any]]()
+    private var usersInRoom = [[String: Any]]() {
+        didSet {
+            let hasOtherOwnSessionInCall = self.usersInRoom.contains { user in
+                let isOwnUser = user["userId"] as? String == self.account.userId
+                let isOtherSession = user["sessionId"] as? String != self.signalingSessionId
+                let isInCall = (user["inCall"] as? Int ?? 0) > 0
+
+                return isOwnUser && isOtherSession && isInCall
+            }
+
+            DispatchQueue.main.async {
+                self.hasOtherOwnSessionInCall = hasOtherOwnSessionInCall
+            }
+        }
+    }
+
+    // Main thread only: the user is in the call with another device too
+    public private(set) var hasOtherOwnSessionInCall = false
 
     /*
      // Used for internal signaling, API call
@@ -123,7 +140,6 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
     private var localAudioTrack: RTCAudioTrack?
     private var localVideoTrack: RTCVideoTrack?
     private var localScreenTrack: RTCVideoTrack?
-    private var localVideoCaptureController: ARDCaptureController?
     private var videoDisabledDueToInterruption = false
 
     private let screensharingController = NCScreensharingController()
@@ -645,11 +661,15 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
     public func enableVideo(_ enable: Bool) {
         WebRTCCommon.shared.dispatch {
+            self.cameraController?.setCaptureEnabled(enable)
+
+            #if targetEnvironment(simulator)
             if enable {
-                self.localVideoCaptureController?.startCapture()
+                self.simulatorVideoCapturer?.startCapture()
             } else {
-                self.localVideoCaptureController?.stopCapture()
+                self.simulatorVideoCapturer?.stopCapture()
             }
+            #endif
 
             self.localVideoTrack?.isEnabled = enable
             self.sendMessageToAll(ofType: enable ? "videoOn" : "videoOff", withPayload: nil)
@@ -836,6 +856,8 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
                                                          sid: peer.sid,
                                                          roomType: peer.roomType,
                                                          payload: [:])
+
+                    guard let message else { continue }
 
                     self.signalingController.send(message)
                 }
@@ -1033,7 +1055,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
         self.delegate?.callController(self, didCreateLocalVideoTrack: self.localVideoTrack)
 
-        let newCameraController = NCCameraController(videoSource: videoSource, videoCapturer: videoCapturer)
+        let newCameraController = NCCameraController(videoSource: videoSource, videoCapturer: videoCapturer, captureEnabled: !self.disableVideoAtStart)
         newCameraController.delegate = self
         self.cameraController = newCameraController
 
@@ -1607,6 +1629,11 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
                     "peerId": peer.peerId
                 ]
 
+                if let externalSignalingController = self.externalSignalingController {
+                    externalSignalingController.sendControlMessage(payload, toSessionId: peer.peerId)
+                    continue
+                }
+
                 let message = NCControlMessage(from: self.signalingSessionId,
                                                to: peer.peerId,
                                                sid: peer.sid,
@@ -1615,11 +1642,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
                 guard let message else { continue }
 
-                if let externalSignalingController = self.externalSignalingController {
-                    externalSignalingController.sendCallMessage(message)
-                } else {
-                    self.signalingController.send(message)
-                }
+                self.signalingController.send(message)
             }
         }
     }
@@ -1682,7 +1705,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
     // MARK: - Signaling controller delegate
 
-    func signalingController(_ signalingController: NCSignalingController!, didReceiveSignalingMessage message: [AnyHashable: Any]!) {
+    func signalingController(_ signalingController: NCSignalingController, didReceiveSignalingMessage message: [String: Any]) {
         WebRTCCommon.shared.dispatch {
             guard !self.isLeavingCall, let messageType = message["type"] as? String else { return }
 
@@ -1702,7 +1725,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
         }
     }
 
-    func signalingControllerSessionExpired(_ signalingController: NCSignalingController!) {
+    func signalingControllerSessionExpired(_ signalingController: NCSignalingController) {
         NCLog.log("Internal signaling session expired for \(self.room.token), ending call")
 
         // The join failure path already shows the reason in the foreground and ends via CallKit in the background
@@ -2179,6 +2202,19 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
         }
 
         return sessions
+    }
+
+    // Static, so the name the peer sent is used even while there is no call controller
+    static func actor(for peer: NCPeerConnection, using callController: NCCallController?) -> TalkActor {
+        WebRTCCommon.shared.assertQueue()
+
+        let actor = callController?.getActor(fromSessionId: peer.peerId) ?? TalkActor()
+
+        if actor.rawDisplayName.isEmpty, let peerName = peer.peerName, !peerName.isEmpty {
+            actor.rawDisplayName = peerName
+        }
+
+        return actor
     }
 
     public func getActor(fromSessionId sessionId: String) -> TalkActor? {
